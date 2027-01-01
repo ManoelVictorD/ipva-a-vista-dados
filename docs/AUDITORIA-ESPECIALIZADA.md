@@ -13,3 +13,9 @@ Nascimento em 01/01/2027, conferido item a item contra o produto, os testes loca
 | AUD-07 Full-stack e contratos | PASSA | `scripts/reproduzir.py` gera métricas, relatório e painel do mesmo núcleo, DuckDB e Polars conferem |
 | AUD-08 Arsenal e referências | PASSA | cadeia referência, decisão e evidência em `docs/DESIGN.md` |
 | AUD-09 Cético independente | PASSA | UF sem calendário nunca vira desconto, bônus fora do principal, cartão de Sergipe separado, busca sem resultado e dado fora do domínio reprovando |
+
+## Reconfirmação AUD-09 (2027-01-01)
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-09 Cético independente | PASSA | refutação tentada por agente distinto do construtor nesta passada, com segunda verificação conferida em `tests/test_calculo.py`, `tests/test_ingestao.py` e `tests/test_dashboard.py`: UF sem calendário nunca vira desconto, bônus fora do principal, busca sem resultado com estado vazio e dado fora do domínio reprovando na ingestão |
