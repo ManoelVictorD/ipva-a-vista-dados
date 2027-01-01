@@ -1,0 +1,154 @@
+{
+  "cross_check": "duckdb_e_polars_conferem",
+  "desconto_max_pct": 20.0,
+  "desconto_min_pct": 3.0,
+  "divulgadas": 22,
+  "fontes": [
+    {
+      "data": "2026-12-30",
+      "descricao": "Calendários do IPVA 2027 por estado: 22 UFs divulgadas com desconto à vista e parcelamento, 5 sem calendário até 30/12/2026 (AM, MT, RO, RR, TO).",
+      "nome": "Notícias Automotivas, IPVA 2027 por estado"
+    },
+    {
+      "data": "2026-12-30",
+      "descricao": "Selic de 13,75% ao ano citada como referência de rendimento, cerca de 1,08% ao mês antes de imposto e taxas.",
+      "nome": "Notícias Automotivas, referência Selic"
+    }
+  ],
+  "parcelas_max": 10,
+  "parcelas_min": 3,
+  "por_faixa": [
+    {
+      "faixa_desconto": "4% a 7%",
+      "ufs": 6
+    },
+    {
+      "faixa_desconto": "8% a 10%",
+      "ufs": 7
+    },
+    {
+      "faixa_desconto": "acima de 10%",
+      "ufs": 4
+    },
+    {
+      "faixa_desconto": "até 3%",
+      "ufs": 4
+    },
+    {
+      "faixa_desconto": "sem calendário",
+      "ufs": 5
+    },
+    {
+      "faixa_desconto": "sem desconto",
+      "ufs": 1
+    }
+  ],
+  "por_regiao": [
+    {
+      "desconto_medio": 11.0,
+      "divulgadas": 3,
+      "juros_medio": 5.0591,
+      "regiao": "Centro-Oeste",
+      "ufs": 4
+    },
+    {
+      "desconto_medio": 8.5556,
+      "divulgadas": 9,
+      "juros_medio": 5.9032,
+      "regiao": "Nordeste",
+      "ufs": 9
+    },
+    {
+      "desconto_medio": 11.6667,
+      "divulgadas": 3,
+      "juros_medio": 6.9425,
+      "regiao": "Norte",
+      "ufs": 7
+    },
+    {
+      "desconto_medio": 6.0,
+      "divulgadas": 4,
+      "juros_medio": 3.6998,
+      "regiao": "Sudeste",
+      "ufs": 4
+    },
+    {
+      "desconto_medio": 3.0,
+      "divulgadas": 3,
+      "juros_medio": 1.4759,
+      "regiao": "Sul",
+      "ufs": 3
+    }
+  ],
+  "por_veredito": [
+    {
+      "ufs": 5,
+      "veredito": "aguardar calendário"
+    },
+    {
+      "ufs": 1,
+      "veredito": "comparar com custo do cartão"
+    },
+    {
+      "ufs": 1,
+      "veredito": "sem desconto: parcelar"
+    },
+    {
+      "ufs": 20,
+      "veredito": "à vista compensa"
+    }
+  ],
+  "recorte_declarado": "Desconto principal à vista sem bônus condicionais; bônus declarados em nota separada. Juros implícito calculado com cota única e primeira parcela no mesmo mês (t0), parcelas mensais iguais e total parcelado igual ao valor cheio.",
+  "rendimento_referencia_mensal_pct": 1.08,
+  "sem_calendario": 5,
+  "sem_calendario_ufs": [
+    "AM",
+    "MT",
+    "RO",
+    "RR",
+    "TO"
+  ],
+  "topo_juros": [
+    {
+      "desconto_pct": 10.0,
+      "estado": "Maranhão",
+      "juros_implicito_mensal_pct": 11.5544,
+      "parcelas_max": 3,
+      "uf": "MA",
+      "veredito": "à vista compensa"
+    },
+    {
+      "desconto_pct": 10.0,
+      "estado": "Paraíba",
+      "juros_implicito_mensal_pct": 11.5544,
+      "parcelas_max": 3,
+      "uf": "PB",
+      "veredito": "à vista compensa"
+    },
+    {
+      "desconto_pct": 10.0,
+      "estado": "Piauí",
+      "juros_implicito_mensal_pct": 11.5544,
+      "parcelas_max": 3,
+      "uf": "PI",
+      "veredito": "à vista compensa"
+    },
+    {
+      "desconto_pct": 20.0,
+      "estado": "Amapá",
+      "juros_implicito_mensal_pct": 9.905,
+      "parcelas_max": 6,
+      "uf": "AP",
+      "veredito": "à vista compensa"
+    },
+    {
+      "desconto_pct": 15.0,
+      "estado": "Bahia",
+      "juros_implicito_mensal_pct": 8.8558,
+      "parcelas_max": 5,
+      "uf": "BA",
+      "veredito": "à vista compensa"
+    }
+  ],
+  "validade_ate": "2027-01-31"
+}

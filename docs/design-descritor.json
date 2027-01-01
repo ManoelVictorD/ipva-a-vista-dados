@@ -1,0 +1,20 @@
+{
+ "projeto": "ipva-a-vista-dados",
+ "arquetipo": "placa-mercosul-com-calculadora-de-decisao",
+ "paleta": [
+  "#f3efe4",
+  "#22301f",
+  "#1e40af",
+  "#b45309",
+  "#166534"
+ ],
+ "tipografia": "Georgia nos titulos e numeros + Verdana no texto",
+ "layout": "capa em placa com faixa azul, filtros cruzados, mapa por regiao com botoes de UF, ranking de juros e calculadora com serie mensal",
+ "movimento": "sem animacao decorativa; barras proporcionais com valor em texto",
+ "anti_referencias": [
+  "mesa do contador do modelo",
+  "sala de controle hidrica do irmao",
+  "grade generica de cartoes",
+  "numero sem fonte"
+ ]
+}

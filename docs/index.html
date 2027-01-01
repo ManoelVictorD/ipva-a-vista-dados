@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="IPVA 2027 à vista ou parcelado, estado a estado: desconto, parcelas, juros implícito do parcelamento e veredito contra o seu rendimento. 22 UFs divulgadas e 5 sem calendário até 30/12/2026.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="IPVA à Vista em Dados: o desconto compensa?">
+<meta property="og:description" content="Desconto de 3% a 20% e parcelamento de 3 a 10 cotas: o juros implícito decide, estado a estado.">
+<meta property="og:url" content="https://manoelvictord.github.io/ipva-a-vista-dados/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://manoelvictord.github.io/ipva-a-vista-dados/">
+<title>IPVA à Vista em Dados: o desconto compensa?</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"IPVA à Vista em Dados","url":"https://manoelvictord.github.io/ipva-a-vista-dados/","description":"Análise do desconto à vista contra o parcelamento do IPVA 2027 por estado, com juros implícito e veredito por rendimento.","inLanguage":"pt-BR","creator":{"@type":"Person","name":"Manoel Victor Duarte"},"isAccessibleForFree":true}</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="placa">
+  <div class="placa-faixa">IPVA 2027 · CALENDÁRIOS ATÉ 30/12/2026 · FONTE E DATA EM CADA NÚMERO</div>
+  <div class="placa-corpo">
+    <h1>À vista ou <span>parcelado</span>?</h1>
+    <p class="linha-fina">O desconto anunciado não decide sozinho. Quem decide é o
+    <strong>juros implícito</strong> de parcelar: em <strong>22 UFs divulgadas</strong> até
+    30/12/2026, o desconto principal vai de <strong>3% a 20%</strong> e o parcelamento de
+    <strong>3 a 10 cotas</strong>. Cinco estados ainda não divulgaram calendário
+    (AM, MT, RO, RR e TO) e Santa Catarina não oferece desconto.
+    Fonte: Notícias Automotivas, 30/12/2026.</p>
+    <p class="linha-fina">Recorte coletado em 01/01/2027, revisar até 31/01/2027.
+    Bônus condicionais ficam em nota separada, fora do desconto principal.</p>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="bloco-filtros" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Filtros que cruzam o painel</h2>
+    <div class="campos">
+      <label>Região
+        <select id="filtro-regiao">
+          <option value="todas">Todas as regiões</option>
+          <option value="Norte">Norte</option>
+          <option value="Nordeste">Nordeste</option>
+          <option value="Centro-Oeste">Centro-Oeste</option>
+          <option value="Sudeste">Sudeste</option>
+          <option value="Sul">Sul</option>
+        </select>
+      </label>
+      <label>Faixa de desconto
+        <select id="filtro-faixa">
+          <option value="todas">Todas as faixas</option>
+          <option value="até 3%">Até 3%</option>
+          <option value="4% a 7%">4% a 7%</option>
+          <option value="8% a 10%">8% a 10%</option>
+          <option value="acima de 10%">Acima de 10%</option>
+          <option value="sem desconto">Sem desconto</option>
+          <option value="sem calendário">Sem calendário</option>
+        </select>
+      </label>
+      <label>Buscar estado <input id="busca" type="search" placeholder="Ex.: São Paulo, SP, Bahia"></label>
+      <label>Valor do seu IPVA (R$) <input id="valor-ipva" type="number" min="0" max="1000000" step="50" value="3200"></label>
+      <label>Rendimento líquido (% ao mês) <input id="rendimento" type="number" min="0" max="10" step="0.01" value="1.08"></label>
+    </div>
+    <p id="estado" class="carregando" role="status" aria-live="polite" aria-busy="true">Carregando calendários do IPVA 2027...</p>
+  </section>
+
+  <nav class="trilha" aria-label="Visões do dashboard">
+    <button type="button" class="aba ativa" data-aba="panorama">Panorama</button>
+    <button type="button" class="aba" data-aba="ranking">Ranking e mapa</button>
+    <button type="button" class="aba" data-aba="calculadora">Calculadora</button>
+    <button type="button" class="aba" data-aba="tabela">Tabela completa</button>
+    <button type="button" class="aba" data-aba="metodologia">Metodologia e fontes</button>
+  </nav>
+
+  <section class="quadro" id="quadro-panorama" aria-labelledby="titulo-kpis">
+    <h2 id="titulo-kpis">KPIs com contexto</h2>
+    <div class="kpis" id="kpis"></div>
+    <h2>Distribuição por faixa de desconto</h2>
+    <div id="distribuicao" role="group" aria-label="Distribuição de UFs por faixa de desconto"></div>
+    <h2>Vereditos no rendimento informado</h2>
+    <div id="vereditos" role="group" aria-label="Contagem de vereditos"></div>
+    <p class="nota">Referência inicial de rendimento: Selic de 13,75% ao ano citada em
+    30/12/2026, cerca de 1,08% ao mês antes de imposto e taxas. Ajuste para o seu
+    rendimento líquido real: o veredito muda quando o rendimento passa do juros implícito.</p>
+  </section>
+
+  <section class="quadro" id="quadro-ranking" hidden aria-labelledby="titulo-ranking">
+    <h2 id="titulo-ranking">Ranking de juros implícito e mapa por região</h2>
+    <div id="mapa" class="mapa" role="group" aria-label="Mapa esquemático de UFs por região"></div>
+    <div id="ranking" role="group" aria-label="Ranking de juros implícito por UF"></div>
+    <p class="nota">Clique numa UF para detalhar prazo, bônus e a conta no seu valor de IPVA.
+    Sergipe parcela só no cartão: o custo do cartão não é o parcelamento estadual.</p>
+  </section>
+
+  <section class="quadro" id="quadro-calculadora" hidden aria-labelledby="titulo-calculadora">
+    <h2 id="titulo-calculadora">Calculadora: seu IPVA, seu rendimento</h2>
+    <div id="calculadora"></div>
+    <h2>Série mês a mês do estado em destaque</h2>
+    <div id="serie" role="group" aria-label="Série mensal de parcelas contra cota única"></div>
+    <p class="nota">A série mostra o saldo acumulado de quem parcela e mantém o dinheiro
+    aplicado, contra pagar a cota única com desconto, nas premissas da metodologia.</p>
+  </section>
+
+  <section class="quadro" id="quadro-tabela" hidden aria-labelledby="titulo-tabela">
+    <h2 id="titulo-tabela">Tabela ordenável e exportável</h2>
+    <div class="acoes">
+      <button type="button" id="exportar-csv">Exportar tabela em CSV</button>
+    </div>
+    <div class="tabela-caixa" tabindex="0" role="region" aria-label="Tabela de estados rolável horizontalmente">
+      <table>
+        <caption>IPVA 2027 por UF: clique no cabeçalho para ordenar, clique na linha para detalhar.</caption>
+        <thead><tr>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="uf">UF</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="estado">Estado</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="desconto_pct">Desconto</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="parcelas_max">Parcelas</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="juros">Juros implícito</button></th>
+          <th scope="col">Veredito</th>
+          <th scope="col">Prazo e nota</th>
+        </tr></thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </div>
+    <p id="vazio" hidden>Nenhum estado passa nesse filtro. Afrouxe a região, a faixa ou a busca.</p>
+  </section>
+
+  <section class="quadro" id="quadro-metodologia" hidden aria-labelledby="titulo-metodologia">
+    <h2 id="titulo-metodologia">Metodologia, qualidade e frescor</h2>
+    <ul>
+      <li>Juros implícito: cota única e primeira parcela no mesmo mês, parcelas mensais
+      iguais e total parcelado igual ao valor cheio. A taxa mensal resolve
+      (1 - desconto) = média dos fatores de desconto das parcelas.</li>
+      <li>Desconto principal sem bônus condicionais. Bônus como Bom Pagador em Minas
+      Gerais e os bônus do Rio Grande do Sul ficam em nota separada.</li>
+      <li>UF sem calendário entra como não publicado, nunca com desconto inventado.
+      Santa Catarina divulgou sem desconto: zero publicado é diferente de ausência.</li>
+      <li>Sergipe parcela só no cartão, com custo próprio: fora da comparação direta.</li>
+      <li>Qualidade: DuckDB e Polars calculam os mesmos agregados por caminhos
+      independentes e divergência reprova a construção. Notebook reproduzível versionado.</li>
+      <li>Frescor: calendários até 30/12/2026, coletados em 01/01/2027, validade até
+      31/01/2027 com gate que falha ao vencer. Fonte: Notícias Automotivas, 30/12/2026.</li>
+      <li>Limite honesto: simulação educativa. Confira o calendário oficial da Sefaz
+      do seu estado e o final da sua placa antes de pagar.</li>
+    </ul>
+  </section>
+
+  <section id="ficha-detalhe" class="ficha-detalhe" hidden aria-live="polite" aria-label="Detalhe selecionado"></section>
+</main>
+<footer class="rodape">
+  <p>IPVA à Vista em Dados, código aberto MIT. Simulação educativa: não substitui a
+  Sefaz do seu estado. Fonte e data em cada fato, recorte declarado.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

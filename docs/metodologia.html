@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Metodologia: IPVA à Vista em Dados</title>
+<meta name="description" content="Metodologia do juros implícito do IPVA 2027 por estado.">
+<link rel="canonical" href="https://manoelvictord.github.io/ipva-a-vista-dados/metodologia.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+
+<h1>Metodologia</h1>
+<p>Calendários do IPVA 2027 divulgados até 30/12/2026: 22 UFs com desconto e
+parcelamento publicados, 5 sem calendário (AM, MT, RO, RR e TO) e Santa Catarina
+sem desconto à vista. Fonte: Notícias Automotivas, 30/12/2026.</p>
+<h2>Juros implícito</h2>
+<p>Premissas declaradas: cota única e primeira parcela no mesmo mês, parcelas
+mensais iguais e total parcelado igual ao valor cheio. A taxa mensal resolve
+(1 - desconto) igual à média dos fatores de desconto das parcelas. Onde a
+primeira parcela vence depois da cota única, a premissa é simplificadora.</p>
+<h2>Desconto principal e bônus</h2>
+<p>O desconto principal exclui bônus condicionais, declarados em nota separada.
+UF sem calendário entra como não publicado, nunca com desconto inventado.
+Sergipe parcela só no cartão, com custo próprio.</p>
+<h2>Conferência</h2>
+<p>DuckDB e Polars calculam os mesmos agregados por região, faixa e veredito por
+caminhos independentes e a construção reprova se divergirem. Validade até
+31/01/2027, com gate de frescor.</p>
+<p><a href="index.html">Voltar ao painel</a> · <a href="fontes.html">Fontes</a></p>
+</main>
+</body>
+</html>

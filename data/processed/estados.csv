@@ -1,0 +1,28 @@
+posicao;uf;estado;regiao;status;desconto_pct;parcelas_max;juros_implicito_mensal_pct;faixa_desconto;veredito;parcelamento_cartao;prazo_nota;bonus_nota;fonte;data_fonte
+1;MA;Maranhão;Nordeste;divulgado;10.0;3;11.5544;8% a 10%;à vista compensa;False;cota única até 26/02/2027;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+2;PB;Paraíba;Nordeste;divulgado;10.0;3;11.5544;8% a 10%;à vista compensa;False;cota única de 29/01 a 29/10/2027 conforme a placa;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+3;PI;Piauí;Nordeste;divulgado;10.0;3;11.5544;8% a 10%;à vista compensa;False;10% até 29/01/2027;depois 6% até 26/02 e 3% até 31/03/2027;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+4;AP;Amapá;Norte;divulgado;20.0;6;9.905;acima de 10%;à vista compensa;False;cota única até 15/03/2027;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+5;BA;Bahia;Nordeste;divulgado;15.0;5;8.8558;acima de 10%;à vista compensa;False;cota única até 12/02/2027;parcelamento a partir de março/2027;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+6;MS;Mato Grosso do Sul;Centro-Oeste;divulgado;15.0;5;8.8558;acima de 10%;à vista compensa;False;cota única encerrada em 28/12/2026;prazo de desconto já vencido no recorte;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+7;ES;Espírito Santo;Sudeste;divulgado;15.0;6;7.0018;acima de 10%;à vista compensa;False;cota única de 01 a 08/04/2027;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+8;AC;Acre;Norte;divulgado;10.0;5;5.5638;8% a 10%;à vista compensa;False;cota única de 28/01 a 26/05/2027 conforme a placa;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+9;PA;Pará;Norte;divulgado;5.0;3;5.3588;4% a 7%;à vista compensa;False;a partir de 05/01/2027;5% base, 10% ou 15% conforme multas;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+10;DF;Distrito Federal;Centro-Oeste;divulgado;10.0;6;4.4182;8% a 10%;à vista compensa;False;cota única até 22/02/2027;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+11;PR;Paraná;Sul;divulgado;6.0;5;3.1931;4% a 7%;à vista compensa;False;cota única de 12 a 18/01/2027 conforme a placa;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+12;MG;Minas Gerais;Sudeste;divulgado;3.0;3;3.1253;até 3%;à vista compensa;False;cota única de 15 a 19/02/2027 conforme a placa;mais 3% de Bom Pagador para quem pagou em dia;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+13;RJ;Rio de Janeiro;Sudeste;divulgado;3.0;3;3.1253;até 3%;à vista compensa;False;cota única de 19/01 a 03/02/2027 conforme a placa;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+14;CE;Ceará;Nordeste;divulgado;5.0;5;2.6325;4% a 7%;à vista compensa;False;cota única até 29/01/2027;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+15;SE;Sergipe;Nordeste;divulgado;10.0;10;2.4227;8% a 10%;comparar com custo do cartão;True;cota única até 31/03/2027;parcelamento só no cartão, com custo próprio;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+16;GO;Goiás;Centro-Oeste;divulgado;8.0;10;1.9034;8% a 10%;à vista compensa;False;cota única até 15/01/2027;9 ou 10 cotas conforme o caso;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+17;RN;Rio Grande do Norte;Nordeste;divulgado;5.0;7;1.7448;4% a 7%;à vista compensa;False;cota única de 10/03 a 10/06/2027 conforme a placa;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+18;PE;Pernambuco;Nordeste;divulgado;7.0;10;1.6507;4% a 7%;à vista compensa;False;cota única de 05 a 25/02/2027;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+19;SP;São Paulo;Sudeste;divulgado;3.0;5;1.5466;até 3%;à vista compensa;False;cota única de 11 a 22/01/2027 conforme a placa;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+20;RS;Rio Grande do Sul;Sul;divulgado;3.0;6;1.2347;até 3%;à vista compensa;False;antecipação de janeiro/2027 sem bônus;até 26,21% até 30/12/2026 somando antecipação e bônus de bom motorista e bom cidadão;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+21;AL;Alagoas;Nordeste;divulgado;5.0;10;1.1587;4% a 7%;à vista compensa;False;cota única até 29/01/2027;parcelamento a partir de 26/02/2027;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+22;SC;Santa Catarina;Sul;divulgado;0.0;3;0.0;sem desconto;sem desconto: parcelar;False;sem desconto à vista;vencimentos conforme a placa;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+23;AM;Amazonas;Norte;sem_calendario;;;;sem calendário;aguardar calendário;False;;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+24;MT;Mato Grosso;Centro-Oeste;sem_calendario;;;;sem calendário;aguardar calendário;False;;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+25;RO;Rondônia;Norte;sem_calendario;;;;sem calendário;aguardar calendário;False;;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+26;RR;Roraima;Norte;sem_calendario;;;;sem calendário;aguardar calendário;False;;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
+27;TO;Tocantins;Norte;sem_calendario;;;;sem calendário;aguardar calendário;False;;;Notícias Automotivas, calendários IPVA 2027;2026-12-30
