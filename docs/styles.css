@@ -70,3 +70,23 @@ body{overflow-wrap:anywhere}
   input,select{color:FieldText}
   :focus-visible{outline:3px solid Highlight}
 }
+
+/* CLS (auditoria especializada 2027-01-01): reserva de espaco para o
+   texto de estado e para os KPIs preenchidos pelo JS, dimensionada
+   pelas alturas finais medidas em cada faixa de largura. */
+:root{
+--reserva-estado:3.1em;
+--reserva-estado-700:6.2em;
+--reserva-estado-460:7.75em;
+--reserva-estado-360:10.85em;
+--reserva-kpis:10rem;
+--reserva-kpis-1000:21rem;
+--reserva-kpis-560:40rem;
+}
+#estado{min-height:var(--reserva-estado)}
+.kpis{min-height:var(--reserva-kpis)}
+@media (max-width:1000px){.kpis{min-height:var(--reserva-kpis-1000)}}
+@media (max-width:700px){#estado{min-height:var(--reserva-estado-700)}}
+@media (max-width:560px){.kpis{min-height:var(--reserva-kpis-560)}}
+@media (max-width:460px){#estado{min-height:var(--reserva-estado-460)}}
+@media (max-width:360px){#estado{min-height:var(--reserva-estado-360)}}
